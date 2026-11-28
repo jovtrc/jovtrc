@@ -32,18 +32,26 @@ function carvalho_setup_content(string $type, string $slug, array $fields): int
  */
 function carvalho_setup_rename_post(string $old_slug, string $new_slug): void
 {
-    global $wpdb;
-
     $post = get_page_by_path($old_slug, OBJECT, 'post');
     if (! $post) {
         return;
     }
 
     wp_update_post(array('ID' => $post->ID, 'post_name' => $new_slug));
+    carvalho_setup_replace_in_content("/blog/{$old_slug}/", "/blog/{$new_slug}/");
+}
+
+/**
+ * Troca um trecho exato no conteúdo de posts e páginas. Sem o trecho, não muda nada.
+ */
+function carvalho_setup_replace_in_content(string $search, string $replace): void
+{
+    global $wpdb;
+
     $wpdb->query($wpdb->prepare(
         "UPDATE {$wpdb->posts} SET post_content = REPLACE(post_content, %s, %s)",
-        "/blog/{$old_slug}/",
-        "/blog/{$new_slug}/"
+        $search,
+        $replace
     ));
     wp_cache_flush();
 }
@@ -104,6 +112,15 @@ foreach ($carvalho_posts as $carvalho_slug => $carvalho_fields) {
     $carvalho_fields['post_content'] = wp_slash(file_get_contents(__DIR__ . "/posts/{$carvalho_slug}.html"));
     carvalho_setup_content('post', $carvalho_slug, $carvalho_fields);
 }
+
+carvalho_setup_replace_in_content(
+    'O plugin de documentação de APIs citado na palestra é o <a href="https://restpress.org/">restpress</a>.',
+    'O plugin de documentação de APIs citado na palestra é o <a href="https://clavis.carvalho.cc/">Clavis</a>, que na época se chamava restpress.'
+);
+carvalho_setup_replace_in_content(
+    'Para as APIs, criamos o <a href="https://restpress.org/">restpress</a>, um plugin de código aberto que gera a documentação da REST API.',
+    'Para as APIs, criamos o restpress, hoje <a href="https://clavis.carvalho.cc/">Clavis</a>, um plugin de código aberto que gera a documentação da REST API.'
+);
 
 carvalho_setup_trash_sample_post();
 
