@@ -10,9 +10,10 @@
  */
 
 $carvalho_menu = array(
-    'LinkedIn' => CARVALHO_LINKEDIN_URL,
-    'GitHub'   => 'https://github.com/jovtrc',
-    'RSS'      => get_bloginfo('rss2_url'),
+    'LinkedIn'  => CARVALHO_LINKEDIN_URL,
+    'Instagram' => CARVALHO_INSTAGRAM_URL,
+    'GitHub'    => 'https://github.com/jovtrc',
+    'RSS'       => get_bloginfo('rss2_url'),
 );
 ?>
 <!-- wp:group {"align":"wide","style":{"spacing":{"padding":{"top":"var:preset|spacing|30","bottom":"var:preset|spacing|40"}}},"textColor":"muted","fontSize":"small","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->

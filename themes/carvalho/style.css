@@ -37,11 +37,6 @@ a {
     text-underline-offset: 0.25em;
 }
 
-.wp-block-button.is-style-outline > .wp-block-button__link {
-    border-width: 2px;
-    padding: calc(1rem - 2px) calc(1.5rem - 2px);
-}
-
 .wp-block-navigation a:hover,
 .wp-block-post-title a:hover {
     text-decoration: underline;
