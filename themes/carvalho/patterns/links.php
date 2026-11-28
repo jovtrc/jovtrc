@@ -14,6 +14,11 @@ $carvalho_links = array(
         'url'   => CARVALHO_LINKEDIN_URL,
     ),
     array(
+        'name'  => 'Instagram',
+        'about' => '',
+        'url'   => CARVALHO_INSTAGRAM_URL,
+    ),
+    array(
         'name'  => 'GitHub',
         'about' => __('Open source', 'carvalho'),
         'url'   => 'https://github.com/jovtrc',
