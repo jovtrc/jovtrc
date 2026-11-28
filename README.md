@@ -10,7 +10,7 @@ class About extends Me
             'name'     => 'João Carvalho',
             'position' => 'Software Architect',
             'location' => 'São Paulo, Brazil 🇧🇷',
-            'website'  => 'https://joaoc.dev'
+            'website'  => 'https://carvalho.cc'
         ];
     }
     public function getSkills(): array
@@ -26,4 +26,4 @@ class About extends Me
 
 ---
 
-You can reach me via [Linkedin](https://www.linkedin.com/in/jovtrc/) and follow me at @joaocarvalho.cc on [Instagram](https://www.instagram.com/joaocarvalho.cc)
+You can reach me via [Linkedin](https://www.linkedin.com/in/jovtrc/) and follow me at @joao.carvalho.cc on [Instagram](https://www.instagram.com/joao.carvalho.cc)
