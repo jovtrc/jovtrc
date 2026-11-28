@@ -50,7 +50,7 @@ return array(
 
         'Open source'                                                   => 'Código aberto',
         'A private wiki for teams, inside WordPress.'                   => 'Wiki privada para equipes, dentro do WordPress.',
-        'A plugin that generates the WordPress REST API documentation.' => 'Plugin que gera a documentação da REST API do WordPress.',
+        'Documentation for the WordPress REST API.'                     => 'Documentação da REST API do WordPress.',
 
         'No posts yet.' => 'Ainda não há textos.',
 

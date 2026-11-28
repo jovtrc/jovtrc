@@ -34,9 +34,9 @@ $carvalho_links = array(
         'url'   => 'https://tinta.carvalho.cc/',
     ),
     array(
-        'name'  => 'restpress',
-        'about' => __('A plugin that generates the WordPress REST API documentation.', 'carvalho'),
-        'url'   => 'https://restpress.org/',
+        'name'  => 'Clavis',
+        'about' => __('Documentation for the WordPress REST API.', 'carvalho'),
+        'url'   => 'https://clavis.carvalho.cc/',
     ),
 );
 ?>
