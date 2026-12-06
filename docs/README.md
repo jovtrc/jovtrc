@@ -49,6 +49,7 @@ gh workflow run setup.yml --ref carvalho-cc
 
 `.github/workflows/setup.yml` (execução manual) envia `content/` para o servidor e
 roda `content/setup.php` com o WP-CLI. Também fixa `LSWCP_TAG_PREFIX` no `wp-config.php`
-(sem isso, a limpeza do LiteSpeed não alcança o cache de releases anteriores) e esvazia o
+(sem isso, a limpeza do LiteSpeed não alcança o cache de releases anteriores), atualiza as
+traduções do WordPress, dos plugins e dos temas e esvazia o
 cache. Ativa os plugins do `composer.json`. Rode depois do primeiro deploy. Pode rodar
 de novo: o que já existe não é recriado. O site local usa o mesmo arquivo.
