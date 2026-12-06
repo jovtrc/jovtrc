@@ -154,15 +154,15 @@
         },
         {
             "name": "wp-plugin/autodescription",
-            "version": "5.2.1",
+            "version": "5.2.3",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/autodescription/",
-                "reference": "tags/5.2.1"
+                "reference": "tags/5.2.3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/autodescription.5.2.1.zip"
+                "url": "https://downloads.wordpress.org/plugin/autodescription.5.2.3.zip"
             },
             "require": {
                 "composer/installers": "~1.0|~2.0"
@@ -181,19 +181,19 @@
                 "issues": "https://wordpress.org/support/plugin/autodescription",
                 "source": "https://plugins.svn.wordpress.org/autodescription"
             },
-            "time": "2026-11-10T21:17:31+00:00"
+            "time": "2026-11-25T19:38:31+00:00"
         },
         {
             "name": "wp-plugin/google-site-kit",
-            "version": "1.192.0",
+            "version": "1.193.0",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/google-site-kit/",
-                "reference": "tags/1.192.0"
+                "reference": "tags/1.193.0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/google-site-kit.1.192.0.zip"
+                "url": "https://downloads.wordpress.org/plugin/google-site-kit.1.193.0.zip"
             },
             "require": {
                 "composer/installers": "~1.0|~2.0"
@@ -212,19 +212,19 @@
                 "issues": "https://wordpress.org/support/plugin/google-site-kit",
                 "source": "https://plugins.svn.wordpress.org/google-site-kit"
             },
-            "time": "2026-11-16T20:02:47+00:00"
+            "time": "2026-11-30T22:55:56+00:00"
         },
         {
             "name": "wp-plugin/litespeed-cache",
-            "version": "7.9.3",
+            "version": "7.9.4",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/litespeed-cache/",
-                "reference": "tags/7.9.3"
+                "reference": "tags/7.9.4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/litespeed-cache.7.9.3.zip"
+                "url": "https://downloads.wordpress.org/plugin/litespeed-cache.7.9.4.zip"
             },
             "require": {
                 "composer/installers": "~1.0|~2.0"
@@ -243,7 +243,7 @@
                 "issues": "https://wordpress.org/support/plugin/litespeed-cache",
                 "source": "https://plugins.svn.wordpress.org/litespeed-cache"
             },
-            "time": "2026-11-03T20:22:04+00:00"
+            "time": "2026-11-24T17:21:17+00:00"
         },
         {
             "name": "wp-plugin/tinta",
