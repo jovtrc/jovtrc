@@ -29,7 +29,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><a href="<?php echo esc_url(home_url('/links/')); ?>"><?php esc_html_e('See all links', 'carvalho'); ?></a></p>
+<p><a href="<?php echo esc_url(carvalho_url('/links/')); ?>"><?php esc_html_e('See all links', 'carvalho'); ?></a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></section>
 <!-- /wp:group -->

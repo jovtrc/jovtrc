@@ -1,0 +1,219 @@
+<!-- wp:paragraph -->
+<p>On November 29, 2025, I spoke at WordCamp Brasil about moving the CNN Brasil news site to headless WordPress. At the time, I was the software development coordinator at CNN. This post is a recap of the talk. The <a href="https://www.youtube.com/watch?v=nVHpRDY_9qE">full video</a> is on YouTube, in Portuguese.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What headless is</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Traditional WordPress is a regular restaurant: it has a kitchen, a dining room and waiters. It works well, but it gets complicated when the business needs to serve food outside the dining room, through its own delivery or through apps.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Headless is a dark kitchen, a restaurant that is only a kitchen. The food goes out through any channel, and the same kitchen can serve different brands.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>In WordPress, this means separating the admin from the presentation. The same content goes to the website, the app and TV. CNN Money is a TV channel managed by WordPress: the news, the ads and the market quotes on screen come from there.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>WordPress stops being a tool for building websites and goes back to what it always was: a content management system.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What makes it hard</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>We ran into several problems during the migration. These are the four main ones.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Documentation is scarce.</strong> There is a lot of material on how to install and integrate, including in Portuguese. On what to do after the integration, almost nothing.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Most plugins stop working.</strong> A form plugin creates the form in the admin and displays it on the front end. If WordPress no longer controls the front end, the plugin has nowhere to display it. On top of that, most plugins have no API, and the front end talks to WordPress through an API, REST or GraphQL. At CNN, several plugins were rewritten, adapted or dropped. Since CNN already used few third-party plugins, the impact was small.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>You have to reinvent the wheel.</strong> Previews, rewrite rules and permalinks are part of core. Without the WordPress front end, your application has to know whether an address is a listing, a page or a story. Previews are the hardest case. They depend on the session of whoever is logged in to WordPress, and that person is not logged in to the front end. If previews are left open, they become a security hole. If they don't work, the newsroom stops using them.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Cache control takes work.</strong> CNN has four cache layers: two applications, WordPress and the front end, each with a CDN cache and an in-memory cache. Purging has to follow an order. If the front end is purged before the back end, it fetches the old data again.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What you gain</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>I call the gains freedoms.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Speed.</strong> Performance starts out better, without extreme optimizations. And not only for readers. Visitors no longer hit WordPress, so the admin gets faster for the newsroom.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Distribution.</strong> The model forces you to define a standard way to deliver content, whether a well-formatted API or a well-documented GraphQL schema. The structure that serves the website also serves an app, TV or a partner. WordPress becomes a content hub.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Talent.</strong> At CNN, it was hard to hire WordPress developers and easy to hire Node and Next developers. CNN's WordPress is not a website manager. It is treated as a framework, and the news site as an application. It was easier to hire people who already thought in terms of applications and teach them WordPress than the other way around.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Peace of mind.</strong> Without reader traffic on the back end and the database, the chance of the site going down in a DDoS attack is lower. The admin can live on another domain, on an internal server or behind an IP allowlist.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">CNN Brasil in numbers</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>A multisite with about 10 sites.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>15 post types and 3 million posts.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>More than 100 editors and writers, 24 hours a day.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>More than 5,000 stories a month.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>A database of about 150 GB.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">The migration</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Until 2024, CNN used the coupled model. Headless went into production at the end of May 2025.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>A little over a year of project, seven months of it writing code.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>More than 40,000 lines of code and more than 4,000 hours of development.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Six to seven developers, not counting product and QA.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>More than 1,000 pull requests and deploys.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>On the back end, WordPress 6.8 and PHP 8.3, with Memcached, Elasticsearch and the WordPress VIP CDN. On the front end, Next.js on Node, with API routes, middleware and static pages, and a Redis cache. Everything runs on WordPress VIP infrastructure, deployed with GitHub Actions.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">The results</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>250 million page views in a month, 95% more than in August of the previous year.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>An error rate 40% lower, at 0.04%. An error, here, is what takes a page down, such as a 500 error.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>CNN Brasil established itself as the second largest news site in Brazil and the largest one running on WordPress.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>It also became easier to hire and grow the team. Partners such as Canaltech and Canal Rural consume CNN's content through the same structure.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Is it for everyone?</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>For CNN, it was worth it. Before migrating, I suggest answering six questions.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Need.</strong> Why migrate? Only to modernize the website, or is there an app, other websites and other applications to serve?</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Stability.</strong> Is the current website stable, secure and up to date?</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Plugins.</strong> Are the plugins in use compatible with headless? Is there an alternative?</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Team.</strong> If there is no alternative, is there budget, time and people to build one? CNN used Yoast SEO, which had performance problems with 3 million posts, and wrote its own SEO plugin, designed for headless.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Time and focus.</strong> Can you pause what was planned? CNN went almost a year without shipping new features on the news site.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Money.</strong> Does the website bring in enough to justify the effort?</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Good candidates are news sites, online stores, course platforms, subscriber content, real estate agencies and brokerages. These are websites that generate revenue directly.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>For corporate websites and landing pages, I think it is risky. If the corporate website is truly large, it may be worth it. If not, you get more out of adopting the block editor and taking care of performance inside WordPress itself.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Questions from the audience</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>Advertising.</strong> It doesn't change. CNN's ads live in Google Tag Manager, with or without headless. Revenue grew with the gains in audience and viewability, which could also have come with the coupled model.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Media.</strong> CNN does not generate image crops on upload. Uploads are faster and storage is smaller. Images are optimized and converted to WebP on upload.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Why not Astro.</strong> Astro is focused on static generation. CNN needs to run rules before generating a page, such as cache time by page type and redirects, and does this in Next's middleware. Generating everything at build time doesn't work either: it would be at least 300,000 pages on every deploy. The focus is on rendering on the server and serving the cache from the CDN.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Open plugins.</strong> The API documentation plugin mentioned in the talk is <a href="https://clavis.carvalho.cc/">Clavis</a>, which was called restpress at the time.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Conclusion</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Headless is not about modernizing a website. It is an invitation to rethink technology and content distribution. Requirements, infrastructure and the team change. In my view, they change for the better, but the cost is high.</p>
+<!-- /wp:paragraph -->

@@ -26,7 +26,7 @@ $carvalho_links = array(
     array(
         'name'  => __('Blog', 'carvalho'),
         'about' => __('Writing about WordPress and engineering', 'carvalho'),
-        'url'   => home_url('/blog/'),
+        'url'   => carvalho_url('/blog/'),
     ),
     array(
         'name'  => 'Tinta',
@@ -39,6 +39,7 @@ $carvalho_links = array(
         'url'   => 'https://clavis.carvalho.cc/',
     ),
 );
+$carvalho_language = carvalho_language_switch();
 ?>
 <!-- wp:group {"tagName":"main","className":"carvalho-links","style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|30"}}},"layout":{"type":"constrained","contentSize":"30rem"}} -->
 <main class="wp-block-group carvalho-links" style="padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--30)"><!-- wp:heading {"level":1,"fontSize":"x-large"} -->
@@ -70,7 +71,13 @@ printf(esc_html__('Co-founder and Head of Engineering at %s. Teacher and speaker
 <!-- /wp:group --><?php endforeach; ?></div>
 <!-- /wp:group -->
 
-<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"var:preset|spacing|40"}}},"textColor":"muted","fontSize":"small"} -->
-<p class="has-muted-color has-text-color has-small-font-size" style="margin-top:var(--wp--preset--spacing--40)"><a href="<?php echo esc_url(home_url('/')); ?>"><?php echo esc_html(wp_parse_url(home_url(), PHP_URL_HOST)); ?></a></p>
-<!-- /wp:paragraph --></main>
+<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|30","margin":{"top":"var:preset|spacing|40"}}},"textColor":"muted","fontSize":"small","layout":{"type":"flex","flexWrap":"wrap"}} -->
+<div class="wp-block-group has-muted-color has-text-color has-small-font-size" style="margin-top:var(--wp--preset--spacing--40)"><!-- wp:paragraph -->
+<p><a href="<?php echo esc_url(carvalho_url('/')); ?>"><?php echo esc_html(wp_parse_url(home_url(), PHP_URL_HOST)); ?></a></p>
+<!-- /wp:paragraph --><?php if ($carvalho_language) : ?>
+
+<!-- wp:paragraph -->
+<p><a href="<?php echo esc_url($carvalho_language['url']); ?>"><?php echo esc_html($carvalho_language['name']); ?></a></p>
+<!-- /wp:paragraph --><?php endif; ?></div>
+<!-- /wp:group --></main>
 <!-- /wp:group -->

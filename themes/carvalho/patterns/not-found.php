@@ -18,5 +18,5 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><a href="<?php echo esc_url(home_url('/')); ?>"><?php esc_html_e('Go to the home page', 'carvalho'); ?></a></p>
+<p><a href="<?php echo esc_url(carvalho_url('/')); ?>"><?php esc_html_e('Go to the home page', 'carvalho'); ?></a></p>
 <!-- /wp:paragraph -->

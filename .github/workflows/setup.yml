@@ -10,8 +10,9 @@
 # do cache não alcança páginas guardadas em releases anteriores. Por isso o
 # setup termina esvaziando o cache inteiro.
 #
-# Por fim, ativa os plugins do composer.json e atualiza as traduções do
-# WordPress, dos plugins e dos temas, que ficam no servidor e não no repositório.
+# Ativa os plugins do composer.json antes do setup.php, que depende do Polylang
+# para criar a versão em inglês. Por fim, atualiza as traduções do WordPress,
+# dos plugins e dos temas, que ficam no servidor e não no repositório.
 # Rode depois do primeiro deploy. Usa os mesmos secrets do `deploy.yml`.
 # ─────────────────────────────────────────────────────────────────────────────
 name: Setup (Hostinger)
@@ -63,14 +64,15 @@ jobs:
           WP_REMOTE="DEPLOY_WP_ROOT=\"\$HOME/$WP_ROOT_SUBPATH\" bash -s --"
           $SSH "$REMOTE" "$WP_REMOTE config set LSWCP_TAG_PREFIX crv --type=constant" < .github/scripts/remote-wp.sh
 
+          PLUGINS="$(jq -r '.require | keys[] | select(startswith("wp-plugin/")) | ltrimstr("wp-plugin/")' composer.json | xargs)"
+          $SSH "$REMOTE" "$WP_REMOTE plugin activate $PLUGINS" < .github/scripts/remote-wp.sh
+
           status=0
           $SSH "$REMOTE" "$WP_REMOTE eval-file '$SETUP_DIR/setup.php'" < .github/scripts/remote-wp.sh || status=$?
           $SSH "$REMOTE" "rm -rf '$SETUP_DIR'"
           [ "$status" -eq 0 ] || exit "$status"
           echo "✅ Setup aplicado."
 
-          PLUGINS="$(jq -r '.require | keys[] | select(startswith("wp-plugin/")) | ltrimstr("wp-plugin/")' composer.json | xargs)"
-          $SSH "$REMOTE" "$WP_REMOTE plugin activate $PLUGINS" < .github/scripts/remote-wp.sh
           $SSH "$REMOTE" "$WP_REMOTE plugin list --fields=name,status" < .github/scripts/remote-wp.sh
           for kind in core plugin theme; do
             all=""; [ "$kind" = core ] || all="--all"

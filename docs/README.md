@@ -12,6 +12,18 @@ Os plugins são declarados no `composer.json` e instalados com `composer install
 | `composer.json` · `composer.lock` | Plugins e suas versões. Para adicionar: `composer require wp-plugin/<slug>`. |
 | `design/` | Mockups das direções visuais. Não vai para o servidor. |
 | `content/posts/` | Rascunhos dos posts em marcação de blocos. O nome do arquivo é o slug. Não vai para o servidor. |
+| `content/posts/en/` | Versão em inglês dos posts, com o slug em inglês no nome do arquivo. |
+
+## Idiomas
+
+O site é bilíngue com o Polylang: português em `/` (padrão) e inglês em `/en/`. A versão gratuita
+não permite o mesmo endereço nos dois idiomas, então as páginas em inglês têm slugs próprios:
+`/en/` (home), `/en/writing/` (blog) e `/en/elsewhere/` (links). Os posts ficam em `/en/blog/<slug>/`.
+
+O texto do tema é escrito em inglês e traduzido em `themes/carvalho/languages/pt_BR.l10n.php`. Links
+internos do tema usam `carvalho_url()`, que devolve o endereço no idioma atual. O setup cria os
+idiomas, as páginas e os posts em inglês, liga cada tradução ao original e traduz o formato de data
+e os textos de SEO da home.
 | `content/setup.php` | Configuração inicial do site: tema, páginas, posts e links permanentes. |
 | `.github/` | Deploy, rollback e setup na Hostinger. |
 

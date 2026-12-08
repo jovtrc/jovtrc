@@ -10,11 +10,15 @@
  */
 
 $carvalho_menu = array(
-    __('About', 'carvalho') => home_url('/'),
-    __('Talks', 'carvalho') => home_url('/#palestras'),
-    __('Blog', 'carvalho')  => home_url('/blog/'),
-    __('Links', 'carvalho') => home_url('/links/'),
+    __('About', 'carvalho') => carvalho_url('/'),
+    __('Talks', 'carvalho') => carvalho_url('/#palestras'),
+    __('Blog', 'carvalho')  => carvalho_url('/blog/'),
+    __('Links', 'carvalho') => carvalho_url('/links/'),
 );
+$carvalho_language = carvalho_language_switch();
+if ($carvalho_language) {
+    $carvalho_menu[$carvalho_language['name']] = $carvalho_language['url'];
+}
 ?>
 <!-- wp:group {"align":"wide","style":{"spacing":{"padding":{"top":"var:preset|spacing|30","bottom":"var:preset|spacing|30"}}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group alignwide" style="padding-top:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--30)"><!-- wp:site-title {"level":0} /-->

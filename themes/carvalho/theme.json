@@ -183,5 +183,5 @@
         { "name": "header", "title": "Header", "area": "header" },
         { "name": "footer", "title": "Footer", "area": "footer" }
     ],
-    "customTemplates": []
+    "customTemplates": [{ "name": "page-links", "title": "Links", "postTypes": ["page"] }]
 }

@@ -14,6 +14,49 @@ const CARVALHO_42WP_URL = 'https://42wp.cloud/';
 const CARVALHO_INSTAGRAM_URL = 'https://www.instagram.com/joao.carvalho.cc/';
 
 /**
+ * Devolve o endereço de uma página do site no idioma atual, a partir do caminho em português.
+ * Sem o Polylang ou sem tradução, devolve o endereço em português.
+ */
+function carvalho_url(string $path = '/'): string
+{
+    $url = home_url($path);
+    if (!function_exists('pll_get_post')) {
+        return $url;
+    }
+
+    if ('/' === $path || str_starts_with($path, '/#')) {
+        return pll_home_url() . ltrim($path, '/');
+    }
+
+    $slug = trim($path, '/');
+    $original = str_starts_with($slug, 'blog/')
+        ? get_page_by_path(substr($slug, 5), OBJECT, 'post')
+        : get_page_by_path($slug, OBJECT, 'page');
+    $translation = $original ? pll_get_post($original->ID) : 0;
+    return $translation ? get_permalink($translation) : $url;
+}
+
+/**
+ * Devolve o link para a página atual no outro idioma, ou null sem o Polylang.
+ *
+ * @return array{name: string, url: string, locale: string}|null
+ */
+function carvalho_language_switch(): ?array
+{
+    if (!function_exists('pll_the_languages')) {
+        return null;
+    }
+
+    foreach ((array) pll_the_languages(array('raw' => 1, 'hide_if_no_translation' => 0)) as $language) {
+        if (empty($language['current_lang'])) {
+            return array('name' => $language['name'], 'url' => $language['url'], 'locale' => $language['locale']);
+        }
+    }
+
+    return null;
+}
+
+/**
  * Carrega as traduções e aplica o style.css também no editor.
  */
 function carvalho_setup(): void

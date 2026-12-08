@@ -1,0 +1,263 @@
+<!-- wp:paragraph -->
+<p>On September 18, 2024, I presented the talk “Breaking News: CNN’s Rise to Industry Leader in Brazil” at WordCamp US, in Portland, with Brian Alvey from WordPress VIP. At the time, I was the tech lead at CNN Brasil, where I was the first developer. This post is a recap of the talk. The <a href="https://www.youtube.com/live/EL9x9aw54as?t=11475s">full video</a> is on YouTube.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>CNN Brasil started operating in 2019. In 2024, it was the third largest news site in the country. The talk covered the technical side of that path, in three parts: engineering practices, team culture and technology adoption.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Engineering practices</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Core Web Vitals</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>We worked on the three metrics where most websites have problems.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>LCP.</strong> The problems were the featured image, the story headline and the page load, all slow. What we did:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Image crops for each context: featured image, most read, home.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><code>fetchpriority</code> on the most important image on the page.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Optimizing the CNN font, which is not a font made for the web.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Fixing render-blocking CSS and JavaScript, with <code>async</code>, <code>defer</code> and lazy loading.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Reducing TTFB.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p><strong>CLS.</strong> The layout flickered, images changed size and ads pushed the content around. What we did:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Smaller image sizes, all on the CDN and in WebP.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>A lighter Google Tag Manager, with some tags moved into WordPress.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Reserved space for each ad, which can reload without moving the page.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Critical CSS inline in the <code>head</code>: header, headline and featured image. This was the change with the biggest effect.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p><strong>INP.</strong> This metric measures how the page responds to interaction. What we did:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><code>throttle</code> and <code>debounce</code> on functions, such as the search autocomplete.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Event delegation: one listener on the card instead of one on each button.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Lazy loading for iframes and for blocks at the end of the page, such as the economy chart on the home page.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>With lazy loading, INP dropped from about 300 ms to about 100 ms.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Queries and caching</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The database had more than 15 post types, more than 20 taxonomies, more than 5 million posts and more than 80 GB. At that volume, a badly written query takes the site down. We created rules:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Always use <code>WP_Query</code>. Don't use <code>get_posts</code> or <code>$wpdb</code>, which skip <code>WP_Query</code> filters.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Don't use <code>NOT IN</code>, which creates joins and slows the query down.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Never set <code>posts_per_page</code> to <code>-1</code>.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Always use the object cache or transients.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Only run the query when there is no other option.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Three settings make <code>WP_Query</code> lighter:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><code>no_found_rows</code> when there is no pagination.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><code>fields</code> set to <code>ids</code> when only the IDs are needed.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><code>update_post_meta_cache</code> and <code>update_post_term_cache</code> turned off when metadata and terms are not used.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>After these changes, the Lighthouse score went from the 30 to 40 range to the 70 to 80 range. Ad viewability went up. Load time got close to 500 ms.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Coding standard</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>We wrote our own coding standard, based on PSR-2, the WordPress Coding Standards and Clean Code. It is enforced with PHPCS and Composer.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Team culture</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>Documentation.</strong> The legacy code was hard to understand. Each developer only knew the part they had written, and sometimes that person had already left. We started documenting every function and class, in PHP and in JavaScript. We don't write comments inside functions: the code has to be readable on its own. For the APIs, we created restpress, now <a href="https://clavis.carvalho.cc/">Clavis</a>, an open source plugin that generates the REST API documentation.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Code review.</strong> Review is not the last step. It works like pair programming: before the code is done, the author talks through the logic with the reviewer. Reviews got faster, and the team got to know each other's code better.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Dev talks.</strong> A weekly meeting where developers talk about what they are working on and discuss the coding standard and the documentation. After almost a year, onboarding new developers got faster. New hires shipped code to production in their first week. We did more than 10 deploys a week.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Technology adoption</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>Artificial intelligence.</strong> We were already generating automatic sports and entertainment posts. The plan was to bring headline suggestions, automatic internal links and text suggestions to the newsroom.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>CI/CD.</strong> Builds got faster and deploys safer. A bot reviews each pull request for security, performance and coding standard issues before human review. Plugins became Composer dependencies and left the repository.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Plans.</strong> Move all content to the block editor and migrate to headless WordPress with Next.js.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">The 2024 numbers</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>More than 150 million page views a month.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>More than 8,000 stories a month.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>More than 1 billion page views between January and August.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>About 90% of traffic from Brazil.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">The conversation with Brian Alvey</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>After the slides, Brian asked questions. Most were about headless, which he is not a fan of.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>His argument: with optimization and caching, a WordPress front end and a Next.js front end have the same speed. Headless makes sense in specific cases, such as keeping the front end during a CMS migration or when hiring is hard.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>My reasons for CNN:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>More control over performance, with static generation and asset management.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Separation between back end and front end. CNN already had many APIs, used by the website and by partners.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Hiring. In Brazil, it was hard to find front-end developers who specialized in WordPress.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Security was not a reason. WordPress is secure, and problems usually come from third-party plugins.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Other points from the conversation:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Previews.</strong> In headless, they have to be rebuilt, with an API consumed by Next.js.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Editor.</strong> The newsroom used the classic editor, shortcodes and Fieldmanager.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Previous CMS.</strong> Before WordPress, CNN Brasil used another CMS, with problems uploading media and content that disappeared.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Pull requests.</strong> To keep reviews from slowing down: context in the description, meaningful commit names and small pull requests.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>The move to headless went into production in 2025. I told the story in <a href="/en/blog/headless-wordpress-myths-and-truths/">another talk</a>, at WordCamp Brasil.</p>
+<!-- /wp:paragraph -->

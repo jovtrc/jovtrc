@@ -15,7 +15,7 @@ $carvalho_talks = array(
         'photo' => 'wordcamp-brasil-2025.jpg',
         'alt' => __('João Carvalho on stage at WordCamp Brasil 2025', 'carvalho'),
         'video' => 'https://www.youtube.com/watch?v=nVHpRDY_9qE',
-        'recap' => home_url('/blog/mitos-e-verdades-resumo-da-minha-palestra-sobre-wordpress-headless/'),
+        'recap' => carvalho_url('/blog/mitos-e-verdades-resumo-da-minha-palestra-sobre-wordpress-headless/'),
     ),
     array(
         'title' => __('Breaking News: CNN’s Rise to Industry Leader in Brazil', 'carvalho'),
@@ -24,7 +24,7 @@ $carvalho_talks = array(
         'photo' => 'wordcamp-us-2024.jpg',
         'alt' => __('João Carvalho on stage at WordCamp US 2024, in Portland', 'carvalho'),
         'video' => 'https://www.youtube.com/live/EL9x9aw54as?t=11475s',
-        'recap' => home_url('/blog/cnn-brasil-no-wordcamp-us-2024/'),
+        'recap' => carvalho_url('/blog/cnn-brasil-no-wordcamp-us-2024/'),
     ),
 );
 ?>
