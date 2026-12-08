@@ -12,7 +12,8 @@
 #
 # Ativa os plugins do composer.json antes do setup.php, que depende do Polylang
 # para criar a versão em inglês. Por fim, atualiza as traduções do WordPress,
-# dos plugins e dos temas, que ficam no servidor e não no repositório.
+# dos plugins e dos temas, que ficam no servidor e não no repositório, e instala
+# as traduções em português que faltarem.
 # Rode depois do primeiro deploy. Usa os mesmos secrets do `deploy.yml`.
 # ─────────────────────────────────────────────────────────────────────────────
 name: Setup (Hostinger)
@@ -74,6 +75,9 @@ jobs:
           echo "✅ Setup aplicado."
 
           $SSH "$REMOTE" "$WP_REMOTE plugin list --fields=name,status" < .github/scripts/remote-wp.sh
+          for kind in plugin theme; do
+            $SSH "$REMOTE" "$WP_REMOTE language $kind install --all pt_BR" < .github/scripts/remote-wp.sh || true
+          done
           for kind in core plugin theme; do
             all=""; [ "$kind" = core ] || all="--all"
             $SSH "$REMOTE" "$WP_REMOTE language $kind update $all" < .github/scripts/remote-wp.sh
