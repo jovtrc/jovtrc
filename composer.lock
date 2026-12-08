@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "8fba6db129cd1ce3c9954e061b851e31",
+    "content-hash": "f15c04685465e379b02d494bfb2a5bda",
     "packages": [
         {
             "name": "composer/installers",
@@ -244,6 +244,37 @@
                 "source": "https://plugins.svn.wordpress.org/litespeed-cache"
             },
             "time": "2026-11-24T17:21:17+00:00"
+        },
+        {
+            "name": "wp-plugin/polylang",
+            "version": "3.9.3",
+            "source": {
+                "type": "svn",
+                "url": "https://plugins.svn.wordpress.org/polylang/",
+                "reference": "tags/3.9.3"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://downloads.wordpress.org/plugin/polylang.3.9.3.zip"
+            },
+            "require": {
+                "composer/installers": "~1.0|~2.0"
+            },
+            "type": "wordpress-plugin",
+            "notification-url": "https://wp-packages.org/downloads",
+            "authors": [
+                {
+                    "name": "Chouby"
+                }
+            ],
+            "description": "Go multilingual in a simple and efficient way. Keep writing posts and taxonomy terms as usual while defining their languages all at once.",
+            "homepage": "https://polylang.pro",
+            "support": {
+                "changelog": "https://wordpress.org/plugins/polylang/#developers",
+                "issues": "https://wordpress.org/support/plugin/polylang",
+                "source": "https://plugins.svn.wordpress.org/polylang"
+            },
+            "time": "2026-12-08T09:55:29+00:00"
         },
         {
             "name": "wp-plugin/tinta",

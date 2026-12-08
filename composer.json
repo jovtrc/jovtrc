@@ -22,7 +22,8 @@
         "wp-plugin/tinta": "^0.1",
         "wp-plugin/two-factor": "^0.17.0",
         "wp-plugin/autodescription": "^5.2",
-        "wp-plugin/google-site-kit": "^1.192"
+        "wp-plugin/google-site-kit": "^1.192",
+        "wp-plugin/polylang": "^3.9"
     },
     "extra": {
         "installer-paths": {
