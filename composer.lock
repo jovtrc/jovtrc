@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f15c04685465e379b02d494bfb2a5bda",
+    "content-hash": "b4d8741da42b8c1ed9ef7ea48c0daed9",
     "packages": [
         {
             "name": "composer/installers",
@@ -278,15 +278,15 @@
         },
         {
             "name": "wp-plugin/tinta",
-            "version": "0.1.1",
+            "version": "0.2.0",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/tinta/",
-                "reference": "tags/0.1.1"
+                "reference": "tags/0.2.0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/tinta.0.1.1.zip"
+                "url": "https://downloads.wordpress.org/plugin/tinta.0.2.0.zip"
             },
             "require": {
                 "composer/installers": "~1.0|~2.0"
@@ -304,7 +304,7 @@
                 "issues": "https://wordpress.org/support/plugin/tinta",
                 "source": "https://plugins.svn.wordpress.org/tinta"
             },
-            "time": "2026-11-10T18:11:46+00:00"
+            "time": "2026-12-08T19:20:35+00:00"
         },
         {
             "name": "wp-plugin/two-factor",
