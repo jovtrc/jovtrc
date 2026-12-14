@@ -65,3 +65,11 @@ roda `content/setup.php` com o WP-CLI. Também fixa `LSWCP_TAG_PREFIX` no `wp-co
 traduções do WordPress, dos plugins e dos temas e esvazia o
 cache. Ativa os plugins do `composer.json`. Rode depois do primeiro deploy. Pode rodar
 de novo: o que já existe não é recriado. O site local usa o mesmo arquivo.
+
+Cada execução começa por um backup do banco em `~/backups/carvalho-cc/`, fora da pasta pública
+(ficam os 5 últimos). Para só fazer o backup, ativar os plugins e atualizar as traduções, sem
+aplicar o `setup.php`:
+
+```bash
+gh workflow run setup.yml -R jovtrc/jovtrc --ref carvalho-cc -f content=false
+```

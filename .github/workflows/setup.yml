@@ -14,12 +14,21 @@
 # para criar a versão em inglês. Por fim, atualiza as traduções do WordPress,
 # dos plugins e dos temas, que ficam no servidor e não no repositório, e instala
 # as traduções em português que faltarem.
+#
+# Começa sempre por um backup do banco em ~/backups/carvalho-cc/, fora da pasta
+# pública (ficam os 5 últimos). Com `content=false`, não roda o setup.php: faz o
+# backup, ativa os plugins e atualiza as traduções, sem tocar no conteúdo.
 # Rode depois do primeiro deploy. Usa os mesmos secrets do `deploy.yml`.
 # ─────────────────────────────────────────────────────────────────────────────
 name: Setup (Hostinger)
 
 on:
   workflow_dispatch:
+    inputs:
+      content:
+        description: "Aplicar content/setup.php (páginas, posts e opções)"
+        type: boolean
+        default: true
   # A branch do site não é a padrão do repositório, e o GitHub só registra um
   # workflow manual fora da branch padrão depois de uma execução. Um push que
   # altere este arquivo cria essa execução; o job é pulado.
@@ -54,25 +63,36 @@ jobs:
           SSH_PORT: ${{ secrets.SSH_PORT || '65002' }}
           REMOTE: ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}
           WP_ROOT_SUBPATH: domains/carvalho.cc/public_html
+          APPLY_CONTENT: ${{ inputs.content }}
         run: |
           set -euo pipefail
           SSH="sshpass -e ssh -p $SSH_PORT -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"
 
-          SETUP_DIR="$($SSH "$REMOTE" 'mktemp -d')"
-          [ -n "$SETUP_DIR" ] || { echo "::error::Não foi possível criar o diretório temporário no host remoto."; exit 1; }
-          rsync -az -e "$SSH" content/ "$REMOTE:$SETUP_DIR/"
-
           WP_REMOTE="DEPLOY_WP_ROOT=\"\$HOME/$WP_ROOT_SUBPATH\" bash -s --"
+
+          BACKUP="backups/carvalho-cc/$(date -u +%Y%m%d-%H%M%S).sql"
+          $SSH "$REMOTE" 'mkdir -p ~/backups/carvalho-cc && chmod 700 ~/backups/carvalho-cc'
+          $SSH "$REMOTE" "umask 077; $WP_REMOTE db export \"\$HOME/$BACKUP\"" < .github/scripts/remote-wp.sh
+          $SSH "$REMOTE" "tail -c 200 ~/$BACKUP | grep -q 'Dump completed' && gzip ~/$BACKUP && ls -1t ~/backups/carvalho-cc/*.sql.gz | tail -n +6 | xargs -r rm -f" \
+            || { echo "::error::O backup do banco não terminou."; exit 1; }
+          echo "✅ Backup do banco: $($SSH "$REMOTE" "du -h ~/$BACKUP.gz | cut -f1")"
+
           $SSH "$REMOTE" "$WP_REMOTE config set LSWCP_TAG_PREFIX crv --type=constant" < .github/scripts/remote-wp.sh
 
           PLUGINS="$(jq -r '.require | keys[] | select(startswith("wp-plugin/")) | ltrimstr("wp-plugin/")' composer.json | xargs)"
           $SSH "$REMOTE" "$WP_REMOTE plugin activate $PLUGINS" < .github/scripts/remote-wp.sh
 
-          status=0
-          $SSH "$REMOTE" "$WP_REMOTE eval-file '$SETUP_DIR/setup.php'" < .github/scripts/remote-wp.sh || status=$?
-          $SSH "$REMOTE" "rm -rf '$SETUP_DIR'"
-          [ "$status" -eq 0 ] || exit "$status"
-          echo "✅ Setup aplicado."
+          if [ "$APPLY_CONTENT" = "true" ]; then
+            SETUP_DIR="$($SSH "$REMOTE" 'mktemp -d')"
+            [ -n "$SETUP_DIR" ] || { echo "::error::Não foi possível criar o diretório temporário no host remoto."; exit 1; }
+            rsync -az -e "$SSH" content/ "$REMOTE:$SETUP_DIR/"
+
+            status=0
+            $SSH "$REMOTE" "$WP_REMOTE eval-file '$SETUP_DIR/setup.php'" < .github/scripts/remote-wp.sh || status=$?
+            $SSH "$REMOTE" "rm -rf '$SETUP_DIR'"
+            [ "$status" -eq 0 ] || exit "$status"
+            echo "✅ Setup aplicado."
+          fi
 
           $SSH "$REMOTE" "$WP_REMOTE plugin list --fields=name,status" < .github/scripts/remote-wp.sh
           for kind in plugin theme; do
