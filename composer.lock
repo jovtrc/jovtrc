@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b4d8741da42b8c1ed9ef7ea48c0daed9",
+    "content-hash": "2100fd03a3021e864fd5225ce046dd17",
     "packages": [
         {
             "name": "composer/installers",
@@ -246,6 +246,37 @@
             "time": "2026-11-24T17:21:17+00:00"
         },
         {
+            "name": "wp-plugin/mcp-adapter",
+            "version": "0.7.3",
+            "source": {
+                "type": "svn",
+                "url": "https://plugins.svn.wordpress.org/mcp-adapter/",
+                "reference": "tags/0.7.3"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://downloads.wordpress.org/plugin/mcp-adapter.0.7.3.zip"
+            },
+            "require": {
+                "composer/installers": "~1.0|~2.0"
+            },
+            "type": "wordpress-plugin",
+            "notification-url": "https://wp-packages.org/downloads",
+            "authors": [
+                {
+                    "name": "WordPress.org"
+                }
+            ],
+            "description": "Expose WordPress abilities as Model Context Protocol (MCP) tools, resources, and prompts for AI agents.",
+            "homepage": "https://github.com/WordPress/mcp-adapter",
+            "support": {
+                "changelog": "https://wordpress.org/plugins/mcp-adapter/#developers",
+                "issues": "https://wordpress.org/support/plugin/mcp-adapter",
+                "source": "https://plugins.svn.wordpress.org/mcp-adapter"
+            },
+            "time": "2026-12-10T15:05:11+00:00"
+        },
+        {
             "name": "wp-plugin/polylang",
             "version": "3.9.3",
             "source": {
@@ -278,33 +309,13 @@
         },
         {
             "name": "wp-plugin/tinta",
-            "version": "0.2.0",
-            "source": {
-                "type": "svn",
-                "url": "https://plugins.svn.wordpress.org/tinta/",
-                "reference": "tags/0.2.0"
-            },
+            "version": "0.3.0-beta1",
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/tinta.0.2.0.zip"
+                "url": "packages/tinta-0.3.0-beta1.zip",
+                "shasum": "d95cad415f9c72edb8af064bf20ceeef873abbce"
             },
-            "require": {
-                "composer/installers": "~1.0|~2.0"
-            },
-            "type": "wordpress-plugin",
-            "notification-url": "https://wp-packages.org/downloads",
-            "authors": [
-                {
-                    "name": "João Carvalho"
-                }
-            ],
-            "description": "A private team wiki in WordPress: pages inside pages, written in the block editor.",
-            "support": {
-                "changelog": "https://wordpress.org/plugins/tinta/#developers",
-                "issues": "https://wordpress.org/support/plugin/tinta",
-                "source": "https://plugins.svn.wordpress.org/tinta"
-            },
-            "time": "2026-12-08T19:20:35+00:00"
+            "type": "wordpress-plugin"
         },
         {
             "name": "wp-plugin/two-factor",
@@ -341,7 +352,9 @@
     "packages-dev": [],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {},
+    "stability-flags": {
+        "wp-plugin/tinta": 10
+    },
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {

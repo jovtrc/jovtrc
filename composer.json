@@ -11,6 +11,19 @@
     },
     "repositories": [
         {
+            "type": "package",
+            "package": {
+                "name": "wp-plugin/tinta",
+                "version": "0.3.0-beta1",
+                "type": "wordpress-plugin",
+                "dist": {
+                    "type": "zip",
+                    "url": "packages/tinta-0.3.0-beta1.zip",
+                    "shasum": "d95cad415f9c72edb8af064bf20ceeef873abbce"
+                }
+            }
+        },
+        {
             "name": "wp-packages",
             "type": "composer",
             "url": "https://repo.wp-packages.org"
@@ -19,11 +32,12 @@
     "require": {
         "php": "^8.3",
         "wp-plugin/litespeed-cache": "^7.9",
-        "wp-plugin/tinta": "^0.2",
+        "wp-plugin/tinta": "0.3.0-beta1",
         "wp-plugin/two-factor": "^0.17.0",
         "wp-plugin/autodescription": "^5.2",
         "wp-plugin/google-site-kit": "^1.192",
-        "wp-plugin/polylang": "^3.9"
+        "wp-plugin/polylang": "^3.9",
+        "wp-plugin/mcp-adapter": "^0.7.3"
     },
     "extra": {
         "installer-paths": {
