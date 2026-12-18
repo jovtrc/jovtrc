@@ -14,12 +14,12 @@
             "type": "package",
             "package": {
                 "name": "wp-plugin/tinta",
-                "version": "0.3.0-beta1",
+                "version": "0.3.0-beta2",
                 "type": "wordpress-plugin",
                 "dist": {
                     "type": "zip",
-                    "url": "packages/tinta-0.3.0-beta1.zip",
-                    "shasum": "d95cad415f9c72edb8af064bf20ceeef873abbce"
+                    "url": "packages/tinta-0.3.0-beta2.zip",
+                    "shasum": "6624a2710e4d1ee754f4ebe53af6173f9e988931"
                 }
             }
         },
@@ -32,7 +32,7 @@
     "require": {
         "php": "^8.3",
         "wp-plugin/litespeed-cache": "^7.9",
-        "wp-plugin/tinta": "0.3.0-beta1",
+        "wp-plugin/tinta": "0.3.0-beta2",
         "wp-plugin/two-factor": "^0.17.0",
         "wp-plugin/autodescription": "^5.2",
         "wp-plugin/google-site-kit": "^1.192",
