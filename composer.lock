@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "aa025926cb462a5931f4653534b78cac",
+    "content-hash": "1682bf0ceab74d622aec6fd052f42ba2",
     "packages": [
         {
             "name": "composer/installers",
@@ -304,13 +304,33 @@
         },
         {
             "name": "wp-plugin/tinta",
-            "version": "0.3.0-beta2",
+            "version": "0.3.0",
+            "source": {
+                "type": "svn",
+                "url": "https://plugins.svn.wordpress.org/tinta/",
+                "reference": "tags/0.3.0"
+            },
             "dist": {
                 "type": "zip",
-                "url": "packages/tinta-0.3.0-beta2.zip",
-                "shasum": "6624a2710e4d1ee754f4ebe53af6173f9e988931"
+                "url": "https://downloads.wordpress.org/plugin/tinta.0.3.0.zip"
             },
-            "type": "wordpress-plugin"
+            "require": {
+                "composer/installers": "~1.0|~2.0"
+            },
+            "type": "wordpress-plugin",
+            "notification-url": "https://wp-packages.org/downloads",
+            "authors": [
+                {
+                    "name": "João Carvalho"
+                }
+            ],
+            "description": "A private team wiki in WordPress: pages inside pages, written in the block editor.",
+            "support": {
+                "changelog": "https://wordpress.org/plugins/tinta/#developers",
+                "issues": "https://wordpress.org/support/plugin/tinta",
+                "source": "https://plugins.svn.wordpress.org/tinta"
+            },
+            "time": "2026-12-20T01:40:34+00:00"
         },
         {
             "name": "wp-plugin/two-factor",
@@ -347,9 +367,7 @@
     "packages-dev": [],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {
-        "wp-plugin/tinta": 10
-    },
+    "stability-flags": {},
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
