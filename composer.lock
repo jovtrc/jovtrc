@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1cddd7bf7b56610ece5c0a907ff37d8b",
+    "content-hash": "7eaae75580dbe34f0aa9ba9886fa6a56",
     "packages": [
         {
             "name": "composer/installers",
@@ -304,11 +304,11 @@
         },
         {
             "name": "wp-plugin/tinta",
-            "version": "0.4.0-beta6",
+            "version": "0.4.0-beta7",
             "dist": {
                 "type": "zip",
-                "url": "packages/tinta-0.4.0-beta6.zip",
-                "shasum": "1f5036734d89c8fa9862ecfe7bf60153e6c7c699"
+                "url": "packages/tinta-0.4.0-beta7.zip",
+                "shasum": "0036b02036f8a9a6a25cc8f238dfcbea0d8a144b"
             },
             "type": "wordpress-plugin"
         },
