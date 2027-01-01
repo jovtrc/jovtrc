@@ -10,6 +10,12 @@
 # Secrets (Environment `production`): SSH_HOST / SSH_USER / SSH_PASSWORD e,
 # opcionalmente, SSH_PORT (a Hostinger costuma usar 65002). Variável opcional
 # SITE_URL habilita o health check.
+#
+# Algumas máquinas do GitHub (até hoje, só as hospedadas na AWS) não conseguem
+# conectar na Hostinger, e insistir na mesma máquina não resolve. Por isso cada
+# job testa a conexão antes de tudo: se ela falhar, o job termina sem enviar
+# nada e o seguinte tenta de outra máquina. São 3 tentativas. Uma falha depois
+# do teste não é repetida.
 # ─────────────────────────────────────────────────────────────────────────────
 name: Deploy (Hostinger)
 
@@ -28,12 +34,54 @@ jobs:
     name: Deploy (Hostinger)
     runs-on: ubuntu-latest
     environment: production
-    steps:
+    outputs:
+      reachable: ${{ steps.connection.outputs.reachable }}
+    steps: &deploy-steps
+      - name: Check the SSH connection
+        id: connection
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT || '65002' }}
+          LAST_JOB: deploy-3
+        run: |
+          for try in 1 2; do
+            if timeout 15 bash -c 'exec 3<>"/dev/tcp/$SSH_HOST/$SSH_PORT"' 2>/dev/null; then
+              echo "reachable=true" >> "$GITHUB_OUTPUT"
+              echo "✅ Conexão com a Hostinger OK."
+              exit 0
+            fi
+          done
+          echo "reachable=false" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_JOB" = "$LAST_JOB" ]; then
+            echo "::error::Nenhuma das máquinas conseguiu conectar na Hostinger. Nada foi enviado."
+            exit 1
+          fi
+          echo "::warning::Esta máquina não conseguiu conectar na Hostinger. Nada foi enviado; o próximo job tenta de outra."
       - uses: actions/checkout@v4
+        if: steps.connection.outputs.reachable == 'true'
       - uses: ./.github/actions/deploy-hostinger
+        if: steps.connection.outputs.reachable == 'true'
         with:
           ssh-host: ${{ secrets.SSH_HOST }}
           ssh-user: ${{ secrets.SSH_USER }}
           ssh-password: ${{ secrets.SSH_PASSWORD }}
           ssh-port: ${{ secrets.SSH_PORT || '65002' }}
           site-url: ${{ vars.SITE_URL }}
+
+  deploy-2:
+    name: Deploy (Hostinger), 2ª tentativa
+    needs: deploy
+    if: needs.deploy.outputs.reachable == 'false'
+    runs-on: ubuntu-latest
+    environment: production
+    outputs:
+      reachable: ${{ steps.connection.outputs.reachable }}
+    steps: *deploy-steps
+
+  deploy-3:
+    name: Deploy (Hostinger), 3ª tentativa
+    needs: deploy-2
+    if: needs.deploy-2.outputs.reachable == 'false'
+    runs-on: ubuntu-latest
+    environment: production
+    steps: *deploy-steps
